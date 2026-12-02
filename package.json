@@ -1,0 +1,13 @@
+{
+  "name": "beat-relay",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node tools/build.js",
+    "start": "node server/start.js"
+  }
+}

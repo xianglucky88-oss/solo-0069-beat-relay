@@ -1,0 +1,224 @@
+{
+  "name": "solo-0069-beat-relay",
+  "product_title": "错拍接力",
+  "project_shape": "frontend",
+  "modules": [
+    {
+      "id": "core/chart-input.js",
+      "path": "core/chart-input.js",
+      "symbols": [
+        "validateChart"
+      ]
+    },
+    {
+      "id": "core/tempo.js",
+      "path": "core/tempo.js",
+      "symbols": [
+        "compileTempo"
+      ]
+    },
+    {
+      "id": "core/chart.js",
+      "path": "core/chart.js",
+      "symbols": [
+        "compileChart"
+      ]
+    },
+    {
+      "id": "core/round.js",
+      "path": "core/round.js",
+      "symbols": [
+        "applyStrike"
+      ]
+    },
+    {
+      "id": "core/target.js",
+      "path": "core/target.js",
+      "symbols": [
+        "targetAt"
+      ]
+    },
+    {
+      "id": "core/score.js",
+      "path": "core/score.js",
+      "symbols": [
+        "score"
+      ]
+    },
+    {
+      "id": "core/press.js",
+      "path": "core/press.js",
+      "symbols": [
+        "press"
+      ]
+    },
+    {
+      "id": "core/release.js",
+      "path": "core/release.js",
+      "symbols": [
+        "release"
+      ]
+    },
+    {
+      "id": "core/advance.js",
+      "path": "core/advance.js",
+      "symbols": [
+        "advance"
+      ]
+    },
+    {
+      "id": "core/clock.js",
+      "path": "core/clock.js",
+      "symbols": [
+        "chartTime"
+      ]
+    },
+    {
+      "id": "web/session.js",
+      "path": "web/session.js",
+      "symbols": [
+        "takeSession"
+      ]
+    },
+    {
+      "id": "core/replay.js",
+      "path": "core/replay.js",
+      "symbols": [
+        "replay"
+      ]
+    },
+    {
+      "id": "core/guide.js",
+      "path": "core/guide.js",
+      "symbols": [
+        "guideNotes"
+      ]
+    },
+    {
+      "id": "web/guide-player.js",
+      "path": "web/guide-player.js",
+      "symbols": [
+        "playGuide"
+      ]
+    }
+  ],
+  "workflows": [
+    {
+      "id": "chart",
+      "name": "载入变速谱",
+      "entry": "浏览器中的「载入变速谱」流程",
+      "success": "校验谱面并把各起止刻度映射到实时时点",
+      "failure": "拒绝同轨重叠谱面",
+      "verification": "node tools/preview-check.js chart",
+      "steps": [
+        "core/chart-input.js (validateChart)",
+        "core/tempo.js (compileTempo)",
+        "core/chart.js (compileChart)"
+      ],
+      "module_ids": [
+        "core/chart-input.js",
+        "core/tempo.js",
+        "core/chart.js"
+      ]
+    },
+    {
+      "id": "play",
+      "name": "计算整局得分",
+      "entry": "浏览器中的「计算整局得分」流程",
+      "success": "将键事件归给候选音符并汇总判定",
+      "failure": "错误或缺失事件会改变连段和得分",
+      "verification": "node tools/preview-check.js play",
+      "steps": [
+        "core/round.js (applyStrike)",
+        "core/target.js (targetAt)",
+        "core/score.js (score)"
+      ],
+      "module_ids": [
+        "core/round.js",
+        "core/target.js",
+        "core/score.js"
+      ]
+    },
+    {
+      "id": "hold",
+      "name": "完成长按",
+      "entry": "浏览器中的「完成长按」流程",
+      "success": "登记按住并根据抬起或超时完成尾判",
+      "failure": "过早放开只记一次漏拍",
+      "verification": "node tools/preview-check.js hold",
+      "steps": [
+        "core/press.js (press)",
+        "core/release.js (release)",
+        "core/advance.js (advance)"
+      ],
+      "module_ids": [
+        "core/press.js",
+        "core/release.js",
+        "core/advance.js"
+      ]
+    },
+    {
+      "id": "pause",
+      "name": "冻结练习时钟",
+      "entry": "浏览器中的「冻结练习时钟」流程",
+      "success": "在暂停时冻结局内时钟并续用所选速度",
+      "failure": "暂停时墙钟流逝不可推进音符",
+      "verification": "node tools/preview-check.js pause",
+      "steps": [
+        "core/chart.js (compileChart)",
+        "core/clock.js (chartTime)",
+        "web/session.js (takeSession)"
+      ],
+      "module_ids": [
+        "core/chart.js",
+        "core/clock.js",
+        "web/session.js"
+      ]
+    },
+    {
+      "id": "replay",
+      "name": "复算回放",
+      "entry": "浏览器中的「复算回放」流程",
+      "success": "存储输入时线后重新通过同一判定并汇总",
+      "failure": "时间倒序拒绝，漏打全部结算",
+      "verification": "node tools/preview-check.js replay",
+      "steps": [
+        "core/replay.js (replay)",
+        "core/advance.js (advance)",
+        "core/score.js (score)"
+      ],
+      "module_ids": [
+        "core/replay.js",
+        "core/advance.js",
+        "core/score.js"
+      ]
+    },
+    {
+      "id": "guide",
+      "name": "听取整段谱",
+      "entry": "浏览器中的「听取整段谱」流程",
+      "success": "用编译的谱面调度四种音高并保留长按时值",
+      "failure": "丢掉长音时值会改变试听节奏",
+      "verification": "node tools/preview-check.js guide",
+      "steps": [
+        "core/chart.js (compileChart)",
+        "core/guide.js (guideNotes)",
+        "web/guide-player.js (playGuide)"
+      ],
+      "module_ids": [
+        "core/chart.js",
+        "core/guide.js",
+        "web/guide-player.js"
+      ]
+    }
+  ],
+  "complexity": {
+    "mechanisms": [
+      "state_machine",
+      "time_semantics",
+      "scheduling",
+      "policy_rules",
+      "export_freeze"
+    ]
+  }
+}

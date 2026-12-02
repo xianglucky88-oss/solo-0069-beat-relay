@@ -1,0 +1,41 @@
+{
+  "project_shape": "frontend",
+  "language": "JavaScript",
+  "runtime": "Node.js >=20 and browser",
+  "platforms": [
+    "linux"
+  ],
+  "source_extensions": [
+    ".js"
+  ],
+  "testing": "deferred",
+  "build_command": "npm run build",
+  "start_command": "npm start",
+  "default_port": 8069,
+  "workflow_checks": [
+    {
+      "workflow_id": "chart",
+      "command": "node tools/preview-check.js chart"
+    },
+    {
+      "workflow_id": "play",
+      "command": "node tools/preview-check.js play"
+    },
+    {
+      "workflow_id": "hold",
+      "command": "node tools/preview-check.js hold"
+    },
+    {
+      "workflow_id": "pause",
+      "command": "node tools/preview-check.js pause"
+    },
+    {
+      "workflow_id": "replay",
+      "command": "node tools/preview-check.js replay"
+    },
+    {
+      "workflow_id": "guide",
+      "command": "node tools/preview-check.js guide"
+    }
+  ]
+}
