@@ -90,6 +90,93 @@ strong {
   font-size: 2.2rem;
   color: #58ead0;
 }
+.preview-box {
+  background: #1b2030;
+  border: 1px solid #343c56;
+  border-radius: 8px;
+  padding: 1.1rem;
+}
+.preview-box h2 {
+  margin: 0 0 .8rem;
+  font-size: 1.15rem;
+}
+.harmony-controls {
+  display: flex;
+  gap: .6rem;
+  flex-wrap: wrap;
+  align-items: end;
+}
+.harmony-controls label {
+  margin: 0;
+  font-size: .85rem;
+}
+#ladder-view {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: .6rem;
+  margin: .9rem 0;
+}
+.ladder-row {
+  background: #141a2b;
+  border: 1px solid #2c3550;
+  border-radius: 6px;
+  padding: .55rem;
+}
+.ladder-row ol {
+  margin: .4rem 0;
+  padding-left: 1.2rem;
+  font-size: .8rem;
+  color: #aab4d4;
+}
+.ladder-row li.chosen {
+  color: #58ead0;
+  font-weight: 700;
+}
+.ladder-row li.old {
+  text-decoration: line-through;
+  color: #ff9ba9;
+}
+.pitch-tag {
+  font-size: .75rem;
+  color: #9ef7dc;
+}
+.conflict {
+  background: #3a2030;
+  border: 1px solid #ff9ba9;
+  color: #ffd3da;
+  border-radius: 6px;
+  padding: .7rem;
+  font-size: .85rem;
+  margin: .7rem 0;
+}
+.transport {
+  border-top: 1px solid #343c56;
+  padding-top: .8rem;
+}
+.transport-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: .5rem;
+  flex-wrap: wrap;
+  margin: .4rem 0;
+}
+#pv-seek {
+  width: 100%;
+}
+.solo-row {
+  display: flex;
+  gap: .4rem;
+  flex-wrap: wrap;
+}
+.solo-row button.active, .export {
+  border-color: #58ead0;
+  color: #58ead0;
+}
+#pv-gain {
+  font-size: .75rem;
+  color: #f8cf72;
+}
 @media(max-width:680px) {
   main {
     grid-template-columns: 1fr;

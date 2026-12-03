@@ -9,9 +9,11 @@ import {playGuide,stopGuide} from './guide-player.js';
 import {readHistory,saveHistory} from './history-file.js';
 import {showStatus} from './status.js';
 import {readChart} from './chart-file.js';
+import {initPreview} from './preview-ui.js';
 const $=id=>document.getElementById(id);
 let raw=demo, chart=compileChart(raw), session, history, load=0;
 const rate=()=>Number($('speed').value);
+const preview=initPreview(()=>chart, rate);
 function idle(round=newRound(chart)){ drawTrack($('track'),round,0); showResults($('results'),round); }
 function setHistory(value){ history=value; $('save').disabled=!value; }
 function endSession(){ session=undefined; $('pause').disabled=true; $('pause').textContent='暂停'; }
@@ -21,12 +23,12 @@ $('pause').onclick=()=>{ if(!session || session.finished) return; session.toggle
 $('save').onclick=()=>saveHistory(history);
 $('chart').onchange=async e=>{
   const id=++load;
-  try { const input=await readChart(e.target.files[0]); if(id!==load)return; endSession(); stopGuide(); raw=input.raw; chart=input.chart; setHistory(null); idle(); $('state').textContent='已载入谱面'; }
+  try { const input=await readChart(e.target.files[0]); if(id!==load)return; endSession(); stopGuide(); preview.teardown(); raw=input.raw; chart=input.chart; setHistory(null); idle(); $('state').textContent='已载入谱面'; }
   catch(error){if(id===load)$('state').textContent=error.message;}
 };
 $('replay').onchange=async e=>{
   const id=++load;
-  try { const input=await readHistory(e.target.files[0]); if(id!==load)return; endSession(); stopGuide(); setHistory(input.history); idle(input.round); $('state').textContent='已复算回放'; }
+  try { const input=await readHistory(e.target.files[0]); if(id!==load)return; endSession(); stopGuide(); preview.teardown(); setHistory(input.history); idle(input.round); $('state').textContent='已复算回放'; }
   catch(error){if(id===load)$('state').textContent=error.message;}
 };
 bindKeys((type,lane)=>session?.add(type,lane));

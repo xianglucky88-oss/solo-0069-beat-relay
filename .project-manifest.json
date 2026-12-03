@@ -100,6 +100,46 @@
       "symbols": [
         "playGuide"
       ]
+    },
+    {
+      "id": "core/ladder.js",
+      "path": "core/ladder.js",
+      "symbols": ["pitchLadders", "lanePans", "noteName"]
+    },
+    {
+      "id": "core/sounding.js",
+      "path": "core/sounding.js",
+      "symbols": ["soundingWindow", "overlapMs"]
+    },
+    {
+      "id": "core/harmony.js",
+      "path": "core/harmony.js",
+      "symbols": ["solveHarmony", "buildEdges", "buildSounding"]
+    },
+    {
+      "id": "core/synth-engine.js",
+      "path": "core/synth-engine.js",
+      "symbols": ["renderStems", "sumMix"]
+    },
+    {
+      "id": "core/wav.js",
+      "path": "core/wav.js",
+      "symbols": ["encodeWav", "downloadWav"]
+    },
+    {
+      "id": "core/export-wav.js",
+      "path": "core/export-wav.js",
+      "symbols": ["buildWavBytes", "writeWav"]
+    },
+    {
+      "id": "web/preview-engine.js",
+      "path": "web/preview-engine.js",
+      "symbols": ["createPreview"]
+    },
+    {
+      "id": "web/preview-ui.js",
+      "path": "web/preview-ui.js",
+      "symbols": ["initPreview"]
     }
   ],
   "workflows": [
@@ -210,6 +250,40 @@
         "core/guide.js",
         "web/guide-player.js"
       ]
+    },
+    {
+      "id": "harmony",
+      "name": "分配练谱音高",
+      "entry": "浏览器中的「生成试听」流程",
+      "success": "按实际发声重叠建半音差约束，先保旧音高再按轨序偏好求解",
+      "failure": "无共同配法时报冲突轨与时段",
+      "verification": "node tools/preview-check.js harmony",
+      "steps": [
+        "core/sounding.js (soundingWindow)",
+        "core/harmony.js (solveHarmony)",
+        "core/ladder.js (pitchLadders)"
+      ],
+      "module_ids": ["core/sounding.js", "core/harmony.js", "core/ladder.js"]
+    },
+    {
+      "id": "acceptance",
+      "name": "验收变速长音让路",
+      "entry": "从越过变速点的长音中段跳听的验收流程",
+      "success": "重叠迫使一轨放弃旧音高，锁定后改由另一轨让路",
+      "failure": "锁定后无解时回到冲突上报",
+      "verification": "node tools/preview-check.js acceptance",
+      "steps": ["core/acceptance-demo.js", "core/harmony.js (solveHarmony)"],
+      "module_ids": ["core/acceptance-demo.js", "core/harmony.js"]
+    },
+    {
+      "id": "synth",
+      "name": "合成并导出核对试听",
+      "entry": "浏览器试听与 WAV 导出流程",
+      "success": "同拍速、统一峰值保护、立体声位渲染，跳听接原相位",
+      "failure": "冲突谱不产出 WAV",
+      "verification": "node tools/preview-check.js synth",
+      "steps": ["core/synth-engine.js (renderStems)", "core/wav.js (encodeWav)", "web/preview-engine.js (createPreview)"],
+      "module_ids": ["core/synth-engine.js", "core/wav.js", "web/preview-engine.js"]
     }
   ],
   "complexity": {

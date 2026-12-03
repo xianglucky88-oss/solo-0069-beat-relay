@@ -36,6 +36,34 @@
     {
       "workflow_id": "guide",
       "command": "node tools/preview-check.js guide"
+    },
+    {
+      "workflow_id": "harmony",
+      "command": "node tools/preview-check.js harmony"
+    },
+    {
+      "workflow_id": "acceptance",
+      "command": "node tools/preview-check.js acceptance"
+    },
+    {
+      "workflow_id": "lock",
+      "command": "node tools/preview-check.js lock"
+    },
+    {
+      "workflow_id": "threshold",
+      "command": "node tools/preview-check.js threshold"
+    },
+    {
+      "workflow_id": "conflict",
+      "command": "node tools/preview-check.js conflict"
+    },
+    {
+      "workflow_id": "synth",
+      "command": "node tools/preview-check.js synth"
+    },
+    {
+      "workflow_id": "wav",
+      "command": "node tools/preview-check.js wav"
     }
   ]
 }
