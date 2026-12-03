@@ -100,6 +100,50 @@
       "symbols": [
         "playGuide"
       ]
+    },
+    {
+      "id": "core/dictation.js",
+      "path": "core/dictation.js",
+      "symbols": [
+        "normalizeConfig",
+        "buildGrid",
+        "answerKey",
+        "normalizeAnswers",
+        "matchLanePairing",
+        "gradeDictation",
+        "createDictationRecord",
+        "parseDictationRecord",
+        "createDictationDraft",
+        "parseDictationDraft"
+      ]
+    },
+    {
+      "id": "core/dictation-demo.js",
+      "path": "core/dictation-demo.js",
+      "symbols": [
+        "dictationDemo"
+      ]
+    },
+    {
+      "id": "web/dictation-player.js",
+      "path": "web/dictation-player.js",
+      "symbols": [
+        "DictationPlayer"
+      ]
+    },
+    {
+      "id": "web/dictation-grid.js",
+      "path": "web/dictation-grid.js",
+      "symbols": [
+        "DictationGrid"
+      ]
+    },
+    {
+      "id": "web/dictation-app.js",
+      "path": "web/dictation-app.js",
+      "symbols": [
+        "initDictation"
+      ]
     }
   ],
   "workflows": [
@@ -209,6 +253,30 @@
         "core/chart.js",
         "core/guide.js",
         "web/guide-player.js"
+      ]
+    },
+    {
+      "id": "dictation",
+      "name": "四轨节奏听写",
+      "entry": "浏览器中的「四轨节奏听写」模式（制题、试听、拍格填答、提交定位、记录与草稿）",
+      "success": "按弱起与拍格建立连续格位，同轨一一配对并按三阶段规则判分，多写漏写可定位，记录可复盘、草稿不泄露答案",
+      "failure": "跨轨得分、短答拿长音尾分、配对不满足最多起音或误差优先均被拒绝",
+      "verification": "node tools/preview-check.js dictation",
+      "steps": [
+        "core/dictation-demo.js (dictationDemo)",
+        "core/dictation.js (normalizeConfig/buildGrid/answerKey)",
+        "web/dictation-player.js (DictationPlayer)",
+        "web/dictation-grid.js (DictationGrid)",
+        "core/dictation.js (matchLanePairing/gradeDictation)",
+        "core/dictation.js (createDictationRecord/parseDictationRecord/createDictationDraft/parseDictationDraft)",
+        "web/dictation-app.js (initDictation)"
+      ],
+      "module_ids": [
+        "core/dictation.js",
+        "core/dictation-demo.js",
+        "web/dictation-player.js",
+        "web/dictation-grid.js",
+        "web/dictation-app.js"
       ]
     }
   ],

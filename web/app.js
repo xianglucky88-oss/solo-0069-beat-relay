@@ -9,6 +9,7 @@ import {playGuide,stopGuide} from './guide-player.js';
 import {readHistory,saveHistory} from './history-file.js';
 import {showStatus} from './status.js';
 import {readChart} from './chart-file.js';
+import {initDictation} from './dictation-app.js';
 const $=id=>document.getElementById(id);
 let raw=demo, chart=compileChart(raw), session, history, load=0;
 const rate=()=>Number($('speed').value);
@@ -29,7 +30,7 @@ $('replay').onchange=async e=>{
   try { const input=await readHistory(e.target.files[0]); if(id!==load)return; endSession(); stopGuide(); setHistory(input.history); idle(input.round); $('state').textContent='已复算回放'; }
   catch(error){if(id===load)$('state').textContent=error.message;}
 };
-bindKeys((type,lane)=>session?.add(type,lane));
+bindKeys((type,lane)=>{ if(document.body.dataset.mode==='dict') return; session?.add(type,lane); });
 window.addEventListener('blur',()=>{if(session && !session.paused && !session.finished) $('pause').click();});
 idle();
 function frame(){
@@ -41,3 +42,4 @@ function frame(){
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
+initDictation();

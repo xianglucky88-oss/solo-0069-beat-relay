@@ -2,19 +2,112 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>错拍接力</title>
+<title>错拍接力 · 四轨节奏听写</title>
 <link rel="stylesheet" href="theme.css">
 </head>
 <body>
 <main>
 <header>
-<h1>错拍接力</h1><output id="state" role="status">听完分轨节奏后，按 D、F、J、K 复敲。</output></header>
+<h1>错拍接力</h1>
+<nav class="mode-nav" aria-label="模式切换">
+  <button id="mode-relay" type="button" aria-pressed="true">打拍接力</button>
+  <button id="mode-dict" type="button" aria-pressed="false">四轨节奏听写</button>
+</nav>
+<output id="state" role="status">听完分轨节奏后，按 D、F、J、K 复敲。</output>
+</header>
+
+<div id="relay-panel" class="relay-grid">
 <section class="deck">
 <canvas id="track" width="520" height="470" aria-label="四轨节奏谱"></canvas>
 <div class="keys"><button data-lane>D <span></span></button><button data-lane>F <span></span></button><button data-lane>J <span></span></button><button data-lane>K <span></span></button></div></section>
 <section class="side">
 <div class="controls"><button id="start">开始接力</button><button id="guide">听节奏</button><button id="pause" disabled>暂停</button><label>练习速度 <select id="speed"><option value="1">原速</option><option value="0.75">四分之三速</option><option value="0.5">半速</option></select></label></div>
-<div id="results"><strong></strong><output></output><small></small></div><details><summary>谱面和回放</summary><label>导入谱面 <input id="chart" type="file" accept=".json"></label><label>载入回放 <input id="replay" type="file" accept=".json"></label><button id="save" disabled>保存本局回放</button></details></section></main>
+<div id="results"><strong></strong><output></output><small></small></div><details><summary>谱面和回放</summary><label>导入谱面 <input id="chart" type="file" accept=".json"></label><label>载入回放 <input id="replay" type="file" accept=".json"></label><button id="save" disabled>保存本局回放</button></details></section>
+</div>
+
+<section id="dictation-panel" class="dict-panel" hidden>
+<div class="dict-layout">
+<div class="dict-main">
+  <div class="card">
+    <h2>制题</h2>
+    <div class="dict-author-controls">
+      <label class="field">源谱 JSON（与打拍模式同一谱面合同）
+        <input id="dict-chart" type="file" accept=".json">
+      </label>
+      <button id="dict-demo" type="button">载入示例听写题</button>
+      <label class="field">弱起的拍数
+        <select id="dict-upbeat"></select>
+      </label>
+      <label class="field">答案用的拍格
+        <select id="dict-grid"></select>
+      </label>
+      <fieldset id="dict-tracks" class="track-picks"><legend>参与听写的轨</legend></fieldset>
+      <label class="field">最多试听次数
+        <select id="dict-maxlisten"></select>
+      </label>
+      <div class="dict-actions">
+        <button id="dict-start" class="btn-primary" type="button" disabled>开始听写</button>
+        <button id="dict-reset" type="button" disabled>重新制题</button>
+      </div>
+      <p id="dict-source-info" class="muted">可直接载入内置示例：含 1 拍弱起、留白、跨变速长音与一条不考的伴奏轨。</p>
+    </div>
+    <div id="dict-draft-banner" class="draft-banner" hidden>
+      <span id="draft-summary"></span>
+      <span class="draft-actions">
+        <button id="draft-restore" type="button">恢复草稿</button>
+        <button id="draft-discard" type="button">丢弃</button>
+      </span>
+    </div>
+  </div>
+
+  <div class="card dict-audio-bar">
+    <button id="dict-listen" class="btn-primary" type="button" disabled>试听</button>
+    <button id="dict-stop-listen" type="button" disabled>停止试听</button>
+    <span id="dict-listen-count" class="listen-count">有效试听 0 / 3 次</span>
+    <output id="dict-audio-state" role="status"></output>
+  </div>
+
+  <div class="card">
+    <div class="grid-toolbar">
+      <span id="dict-grid-meta" class="grid-meta"></span>
+      <span class="grid-tools">
+        <label class="check-line"><input id="dict-show-answer" type="checkbox"> 对照答案</label>
+        <button id="dict-play-source" type="button" hidden>播放原声</button>
+        <button id="dict-stop-source" type="button" hidden>停止原声</button>
+        <button id="dict-delete-selected" type="button" disabled>删除选中</button>
+        <button id="dict-clear" type="button" disabled>清空填答</button>
+      </span>
+    </div>
+    <div id="dict-grid-scroll" class="grid-scroll">
+      <canvas id="dict-canvas" aria-label="四轨听写拍格"></canvas>
+    </div>
+    <p class="hint">点按格位放短键；在同一轨按下并拖到结束格可拉成长音；点选音符后拖右端点改结束格，双击或按 Delete 删除。方向键移动光标，D/F/J/K 在光标格放短键。允许空拍；弱起格到第一完整小节的格位前后接续编号。</p>
+  </div>
+</div>
+
+<aside class="dict-side">
+  <div class="card">
+    <h2>提交判定</h2>
+    <button id="dict-submit" class="btn-primary" type="button" disabled>提交答案</button>
+    <div id="dict-result"></div>
+    <div class="record-actions">
+      <button id="dict-save-record" type="button" hidden>保存听写记录</button>
+      <label class="field">导入已提交听写记录
+        <input id="dict-record" type="file" accept=".json">
+      </label>
+      <button id="dict-last-record" type="button" hidden>查看本机上次提交记录</button>
+    </div>
+  </div>
+  <div class="card dict-notes">
+    <h2>判定与记录</h2>
+    <p class="muted">试听只给入拍提示与各轨声音：源中的留白保持静默，不考的声部仍按原速和原长音出现，全程不露音符位置或答案。</p>
+    <p class="muted">提交时同轨作答与答案一一对应：先在起音相差一格内找最多可配对的起音，再最小化起止格误差之和，最后优先较早的答案及输入。答出短音不能拿长音尾分，跨轨不能得分；多写与漏写分别可定位。</p>
+    <p class="muted">已提交记录带出所听谱、有效试听次数、填答与弱起位置，重开可在原声与答案间定位；未提交的旧草稿恢复只带回填答，不泄露答案。</p>
+  </div>
+</aside>
+</div>
+</section>
+</main>
 <script type="module" src="web/app.js"></script>
 </body>
 </html>

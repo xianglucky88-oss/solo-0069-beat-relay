@@ -8,21 +8,43 @@ body {
   margin: 0;
 }
 main {
-  max-width: 1040px;
+  max-width: 1180px;
   margin: auto;
   padding: 2rem;
   display: grid;
-  grid-template-columns: minmax(280px,1.3fr) minmax(235px,1fr);
+  grid-template-columns: 1fr;
   gap: 1.3rem;
 }
 header {
-  grid-column: 1/-1;
   border-bottom: 1px solid #343c56;
   padding-bottom: 1.1rem;
 }
 h1 {
   margin: 0 0 .55rem;
   font-size: 2.6rem;
+}
+.mode-nav {
+  display: flex;
+  gap: .5rem;
+  margin: .2rem 0 .6rem;
+  flex-wrap: wrap;
+}
+.mode-nav button {
+  font-weight: 700;
+}
+.mode-nav button[aria-pressed="true"] {
+  background: #57dbc0;
+  color: #0d1e1a;
+  border-color: #57dbc0;
+}
+body[data-mode="dict"] #state {
+  display: none;
+}
+.relay-grid {
+  display: grid;
+  grid-template-columns: minmax(280px,1.3fr) minmax(235px,1fr);
+  gap: 1.3rem;
+  align-items: start;
 }
 canvas {
   display: block;
@@ -69,6 +91,15 @@ button,select {
   border-radius: 5px;
   padding: .5rem .7rem;
 }
+button:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+}
+input[type="checkbox"] {
+  accent-color: #57dbc0;
+  width: 1rem;
+  height: 1rem;
+}
 #start {
   background: #57dbc0;
   color: #0d1e1a;
@@ -90,6 +121,12 @@ strong {
   font-size: 2.2rem;
   color: #58ead0;
 }
+@media(max-width:860px) {
+  .relay-grid,
+  .dict-layout {
+    grid-template-columns: 1fr;
+  }
+}
 @media(max-width:680px) {
   main {
     grid-template-columns: 1fr;
@@ -98,4 +135,283 @@ strong {
   .deck {
     order: 2;
   }
+  h1 {
+    font-size: 2rem;
+  }
+}
+
+/* ===== 四轨节奏听写模式 ===== */
+.dict-panel {
+  display: block;
+}
+.dict-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(280px, 1fr);
+  gap: 1.3rem;
+  align-items: start;
+}
+.card {
+  background: #1b2030;
+  border: 1px solid #343c56;
+  border-radius: 8px;
+  padding: 1.1rem;
+  margin-bottom: 1rem;
+}
+.card h2 {
+  margin: 0 0 .8rem;
+  font-size: 1.2rem;
+  color: #9ef7dc;
+}
+.dict-author-controls {
+  display: flex;
+  flex-direction: column;
+  gap: .7rem;
+}
+.field {
+  display: block;
+  font-size: .92rem;
+  color: #c6cde6;
+}
+.field input[type="file"],
+.field select {
+  display: block;
+  margin-top: .35rem;
+  max-width: 100%;
+}
+.dict-actions,
+.record-actions {
+  display: flex;
+  gap: .5rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.btn-primary,
+#dict-start,
+#dict-submit,
+#dict-listen {
+  background: #57dbc0;
+  color: #0d1e1a;
+  border-color: #57dbc0;
+  font-weight: 700;
+}
+.btn-primary:disabled,
+#dict-start:disabled,
+#dict-submit:disabled,
+#dict-listen:disabled {
+  background: #27324d;
+  color: #8b95b5;
+  border-color: #566583;
+  opacity: .7;
+}
+.track-picks {
+  border: 1px solid #343c56;
+  border-radius: 6px;
+  padding: .6rem .8rem;
+  margin: 0;
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.track-picks legend {
+  padding: 0 .4rem;
+  color: #c6cde6;
+  font-size: .92rem;
+}
+.track-pick {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.track-dot {
+  width: .85rem;
+  height: .85rem;
+  border-radius: 50%;
+  display: inline-block;
+  box-shadow: 0 0 6px currentColor;
+}
+.muted {
+  color: #97a0c0;
+  font-size: .85rem;
+  line-height: 1.5;
+  margin: .4rem 0 0;
+}
+.draft-banner {
+  margin-top: .9rem;
+  background: #332a14;
+  border: 1px solid #f8cf72;
+  border-radius: 8px;
+  padding: .7rem .9rem;
+  display: flex;
+  gap: .7rem;
+  align-items: center;
+  flex-wrap: wrap;
+  color: #ffe6ac;
+  font-size: .9rem;
+}
+.draft-actions {
+  display: inline-flex;
+  gap: .4rem;
+  margin-left: auto;
+}
+.dict-audio-bar {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  flex-wrap: wrap;
+}
+.listen-count {
+  font-variant-numeric: tabular-nums;
+  color: #9ef7dc;
+  font-weight: 700;
+}
+#dict-audio-state {
+  display: block;
+  flex-basis: 100%;
+  margin: .2rem 0 0;
+  color: #c6cde6;
+  font-size: .9rem;
+  min-height: 1.2em;
+}
+.grid-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: .6rem;
+  flex-wrap: wrap;
+  margin-bottom: .6rem;
+}
+.grid-meta {
+  font-size: .82rem;
+  color: #97a0c0;
+}
+.grid-tools {
+  display: inline-flex;
+  gap: .4rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.check-line {
+  display: inline-flex;
+  align-items: center;
+  gap: .3rem;
+  font-size: .88rem;
+  margin: 0;
+}
+.grid-scroll {
+  overflow: auto;
+  max-height: 460px;
+  border: 1px solid #343c56;
+  border-radius: 8px;
+  background: #121522;
+}
+#dict-canvas {
+  display: block;
+  touch-action: none;
+}
+.hint {
+  font-size: .82rem;
+  color: #97a0c0;
+  line-height: 1.55;
+  margin: .6rem 0 0;
+}
+.dict-side .card {
+  position: sticky;
+  top: 1rem;
+}
+.score-line {
+  display: flex;
+  align-items: baseline;
+  gap: .7rem;
+  margin: .6rem 0;
+}
+.score-line strong {
+  font-size: 2.6rem;
+  color: #58ead0;
+  line-height: 1;
+}
+.score-line span {
+  color: #97a0c0;
+  font-size: .85rem;
+}
+.result-counts,
+.result-meta {
+  font-size: .88rem;
+  line-height: 1.6;
+  color: #c6cde6;
+  margin: .35rem 0;
+}
+.text-extra { color: #f8cf72; }
+.text-miss { color: #ff9ba9; }
+.locate-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: .7rem;
+  margin: .7rem 0;
+}
+.locate-columns h4,
+#dict-result summary {
+  margin: .3rem 0;
+  font-size: .88rem;
+  color: #e6eafb;
+}
+.locate-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 210px;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  gap: .3rem;
+}
+.pair-list {
+  max-height: 260px;
+}
+.locate-btn {
+  width: 100%;
+  text-align: left;
+  padding: .35rem .5rem;
+  font-size: .82rem;
+  line-height: 1.4;
+  background: #20263c;
+  border-color: #3a4466;
+}
+.locate-btn:hover {
+  background: #2a3556;
+  border-color: #57dbc0;
+}
+.badge {
+  display: inline-block;
+  border-radius: 4px;
+  padding: 0 .35rem;
+  font-size: .75rem;
+  font-weight: 700;
+  margin-right: .25rem;
+}
+.badge-miss { background: #ff6b81; color: #2a0d14; }
+.badge-extra { background: #f8cf72; color: #2e2408; }
+.pair-exact { background: #57dbc0; color: #0d1e1a; }
+.pair-warn { background: #f8cf72; color: #2e2408; }
+.record-actions {
+  margin-top: .8rem;
+  flex-direction: column;
+  align-items: stretch;
+}
+.record-actions .field {
+  margin: .2rem 0;
+}
+#dict-result details {
+  margin-top: .5rem;
+}
+#dict-result summary {
+  cursor: pointer;
+  padding: .3rem 0;
+}
+.dict-notes p {
+  margin: .5rem 0;
+}
+[hidden] {
+  display: none !important;
 }
