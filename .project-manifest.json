@@ -100,6 +100,38 @@
       "symbols": [
         "playGuide"
       ]
+    },
+    {
+      "id": "core/practice.js",
+      "path": "core/practice.js",
+      "symbols": [
+        "buildPractice",
+        "practiceChart",
+        "explainRestrictions",
+        "dropReason",
+        "isSpecial"
+      ]
+    },
+    {
+      "id": "core/lesson.js",
+      "path": "core/lesson.js",
+      "symbols": [
+        "gradeLesson",
+        "buildLessonRecord",
+        "verifyLessonRecord",
+        "ReplayRejected",
+        "digest"
+      ]
+    },
+    {
+      "id": "web/practice.js",
+      "path": "web/practice.js",
+      "symbols": [
+        "composePractice",
+        "readSettings",
+        "openLesson",
+        "saveLesson"
+      ]
     }
   ],
   "workflows": [
@@ -209,6 +241,69 @@
         "core/chart.js",
         "core/guide.js",
         "web/guide-player.js"
+      ]
+    },
+    {
+      "id": "practice",
+      "name": "编两轨减负练习",
+      "entry": "老师在「单手持键 · 两轨练习」面板选择两条可及轨与限制后生成练习",
+      "success": "在同/换轨间隔、持键封锁、60 秒密度与每乐句一音约束下保留最多原音，保留音可改轨且起止拍不动",
+      "failure": "必保条件冲突时给出可复现限制，仍可沿用上次练习",
+      "verification": "node tools/preview-check.js practice",
+      "steps": [
+        "core/practice.js (buildPractice)",
+        "core/practice.js (explainRestrictions)",
+        "core/practice.js (practiceChart)"
+      ],
+      "module_ids": [
+        "core/practice.js"
+      ]
+    },
+    {
+      "id": "restrictions",
+      "name": "复现必保冲突",
+      "entry": "老师指定互斥的必保原音",
+      "success": "返回冲突双方编号与原因等可复现限制",
+      "failure": "无解设置显式报错而非给出残缺练习",
+      "verification": "node tools/preview-check.js restrictions",
+      "steps": [
+        "core/practice.js (explainRestrictions)"
+      ],
+      "module_ids": [
+        "core/practice.js"
+      ]
+    },
+    {
+      "id": "lesson",
+      "name": "按原乐句出课记录",
+      "entry": "学生打完两轨练习后按原谱乐句汇总",
+      "success": "分别给出命中分布、实际漏击原音、未出题原音，掌握率以原谱音符计",
+      "failure": "未出题不给掌握分也不计漏击，改派长音只按派生轨判分",
+      "verification": "node tools/preview-check.js lesson",
+      "steps": [
+        "core/lesson.js (gradeLesson)",
+        "core/practice.js (practiceChart)"
+      ],
+      "module_ids": [
+        "core/lesson.js",
+        "core/practice.js"
+      ]
+    },
+    {
+      "id": "lessonReplay",
+      "name": "独立复核课记录",
+      "entry": "在另一台机器或默认谱已更新后载入课记录",
+      "success": "凭内嵌原谱与设置重建练习、重放事件并复核删改与判分",
+      "failure": "摘要不符、删改声称不实、命中冒记为已删原音时拒绝整份记录",
+      "verification": "node tools/preview-check.js lessonReplay",
+      "steps": [
+        "core/lesson.js (verifyLessonRecord)",
+        "core/lesson.js (buildLessonRecord)",
+        "core/practice.js (buildPractice)"
+      ],
+      "module_ids": [
+        "core/lesson.js",
+        "core/practice.js"
       ]
     }
   ],

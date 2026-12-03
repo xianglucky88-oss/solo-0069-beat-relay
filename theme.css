@@ -99,3 +99,36 @@ strong {
     order: 2;
   }
 }
+.practice .grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: .5rem;
+}
+.practice fieldset {
+  border: 1px solid #343c56;
+  border-radius: 8px;
+  margin: .6rem 0;
+  padding: .7rem;
+}
+.practice fieldset label {
+  display: inline-flex;
+  align-items: center;
+  gap: .3rem;
+  margin: .25rem .8rem .25rem 0;
+}
+.keep-list {
+  max-height: 11rem;
+  overflow: auto;
+  display: grid;
+  gap: .2rem;
+}
+.keep-list label {
+  margin: 0;
+  font-size: .85rem;
+}
+#practice-state {
+  display: block;
+  margin-top: .7rem;
+  color: #9ef7dc;
+  white-space: pre-wrap;
+}
