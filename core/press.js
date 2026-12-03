@@ -8,6 +8,7 @@ export function press(state, lane, time) {
   if (!note) {
     state.strays++;
     state.combo = 0;
+    if (Array.isArray(state.breaks)) state.breaks.push({kind: 'stray', lane, time});
     return;
   }
   const offset = time - note.start;

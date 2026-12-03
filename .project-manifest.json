@@ -100,6 +100,50 @@
       "symbols": [
         "playGuide"
       ]
+    },
+    {
+      "id": "core/segment.js",
+      "path": "core/segment.js",
+      "symbols": [
+        "selectSegment",
+        "segmentChart",
+        "suggestSegment"
+      ]
+    },
+    {
+      "id": "core/practice.js",
+      "path": "core/practice.js",
+      "symbols": [
+        "closeSegmentRound",
+        "replaySegmentRound",
+        "createPracticeRun",
+        "practiceRecord",
+        "reviewPractice"
+      ]
+    },
+    {
+      "id": "web/practice-session.js",
+      "path": "web/practice-session.js",
+      "symbols": [
+        "takePracticeSession"
+      ]
+    },
+    {
+      "id": "web/practice-ui.js",
+      "path": "web/practice-ui.js",
+      "symbols": [
+        "renderSegmentInfo",
+        "renderPracticeProgress",
+        "renderPracticeReview"
+      ]
+    },
+    {
+      "id": "web/practice-file.js",
+      "path": "web/practice-file.js",
+      "symbols": [
+        "readPracticeFile",
+        "downloadJson"
+      ]
     }
   ],
   "workflows": [
@@ -209,6 +253,46 @@
         "core/chart.js",
         "core/guide.js",
         "web/guide-player.js"
+      ]
+    },
+    {
+      "id": "segment",
+      "name": "按拍圈选练习段",
+      "entry": "浏览器中的「选段反复练」拍点输入",
+      "success": "起点包含终点不包含地映射真实变速时点，段内至少一个起音音符",
+      "failure": "空段、逆序或越界拍点拒绝开始",
+      "verification": "node tools/preview-check.js segment",
+      "steps": [
+        "core/segment.js (selectSegment)",
+        "core/tempo.js (tickTime)",
+        "core/chart.js (compileChart)"
+      ],
+      "module_ids": [
+        "core/segment.js",
+        "core/tempo.js",
+        "core/chart.js"
+      ]
+    },
+    {
+      "id": "practice",
+      "name": "三轮选段循环与记录复盘",
+      "entry": "浏览器中的「练这一段（3 轮）」与练习记录导入",
+      "success": "倒数后按真实变速连练三轮，终点结清长音与截断短音，逐轮准确率和断段可看可存可复盘",
+      "failure": "轮号不连续或按键越过终点的坏记录仍可审阅并标注坏轮",
+      "verification": "node tools/preview-check.js practice",
+      "steps": [
+        "core/practice.js (createPracticeRun)",
+        "core/practice.js (closeSegmentRound)",
+        "core/practice.js (reviewPractice)",
+        "web/practice-session.js (takePracticeSession)",
+        "web/practice-ui.js (renderPracticeReview)"
+      ],
+      "module_ids": [
+        "core/practice.js",
+        "core/segment.js",
+        "web/practice-session.js",
+        "web/practice-ui.js",
+        "web/practice-file.js"
       ]
     }
   ],

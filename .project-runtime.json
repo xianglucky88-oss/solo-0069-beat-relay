@@ -36,6 +36,14 @@
     {
       "workflow_id": "guide",
       "command": "node tools/preview-check.js guide"
+    },
+    {
+      "workflow_id": "segment",
+      "command": "node tools/preview-check.js segment"
+    },
+    {
+      "workflow_id": "practice",
+      "command": "node tools/preview-check.js practice"
     }
   ]
 }
