@@ -88,6 +88,32 @@
       ]
     },
     {
+      "id": "core/calibration.js",
+      "path": "core/calibration.js",
+      "symbols": [
+        "solveCalibration",
+        "createCalibrationPlan",
+        "calibrateTime",
+        "normalizeCalibration",
+        "CalibrationField"
+      ]
+    },
+    {
+      "id": "core/calibration-sample.js",
+      "path": "core/calibration-sample.js",
+      "symbols": [
+        "createShortTransitionCalibrationSample",
+        "createTrialDisputeSample"
+      ]
+    },
+    {
+      "id": "web/calibration-field.js",
+      "path": "web/calibration-field.js",
+      "symbols": [
+        "createCalibrationField"
+      ]
+    },
+    {
       "id": "core/guide.js",
       "path": "core/guide.js",
       "symbols": [
@@ -191,6 +217,25 @@
         "core/replay.js",
         "core/advance.js",
         "core/score.js"
+      ]
+    },
+    {
+      "id": "calibration",
+      "name": "独立校准变速时序",
+      "entry": "浏览器中的「独立校准场」流程",
+      "success": "生成七个不重叠提示、采信至少五组互支持测量并选出满足顺序与半间隔约束的整毫秒修正",
+      "failure": "证据不足、过渡区无法衔接或试打归属争议时保留原校准并展示争议档位",
+      "verification": "node tools/calibration-check.js",
+      "steps": [
+        "core/calibration-sample.js (createShortTransitionCalibrationSample)",
+        "core/calibration.js (solveCalibration)",
+        "core/calibration.js (calibrateTime)",
+        "web/calibration-field.js (createCalibrationField)"
+      ],
+      "module_ids": [
+        "core/calibration.js",
+        "core/calibration-sample.js",
+        "web/calibration-field.js"
       ]
     },
     {

@@ -8,10 +8,12 @@ export function press(state, lane, time) {
   if (!note) {
     state.strays++;
     state.combo = 0;
+    state.attributions.push({lane, time, noteId: null});
     return;
   }
   const offset = time - note.start;
   const result = grade(offset);
+  state.attributions.push({lane, time, noteId: note.id, result, offset});
   if (note.hold) {
     state.judgments[note.id] = {result: 'holding', offset};
     state.active[lane] = {note, result, offset};

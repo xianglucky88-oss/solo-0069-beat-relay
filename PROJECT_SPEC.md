@@ -13,6 +13,7 @@
 | 完成长按 | 登记按住并根据抬起或超时完成尾判 | 过早放开只记一次漏拍 | `node tools/preview-check.js hold` |
 | 冻结练习时钟 | 在暂停时冻结局内时钟并续用所选速度 | 暂停时墙钟流逝不可推进音符 | `node tools/preview-check.js pause` |
 | 复算回放 | 存储输入时线后重新通过同一判定并汇总 | 时间倒序拒绝，漏打全部结算 | `node tools/preview-check.js replay` |
+| 校准变速时序 | 独立校准场生成七窗口提示、采信互支持测量并求解整档整数修正 | 证据不足、过渡区压缩超半或试打归属争议时保留原校准 | `node tools/calibration-check.js` |
 | 听取整段谱 | 用编译的谱面调度四种音高并保留长按时值 | 丢掉长音时值会改变试听节奏 | `node tools/preview-check.js guide` |
 
-可运行 `node tools/preview-check.js` 一次检查上表全部操作。数据合同和显示限制见 `README.md`。
+可运行 `node tools/preview-check.js` 一次检查上表全部原有操作；该命令也会运行校准场景。校准样例可单独运行 `node tools/calibration-check.js`。数据合同和显示限制见 `README.md`。

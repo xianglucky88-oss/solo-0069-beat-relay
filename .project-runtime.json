@@ -34,6 +34,10 @@
       "command": "node tools/preview-check.js replay"
     },
     {
+      "workflow_id": "calibration",
+      "command": "node tools/calibration-check.js"
+    },
+    {
       "workflow_id": "guide",
       "command": "node tools/preview-check.js guide"
     }

@@ -14,7 +14,30 @@
 <div class="keys"><button data-lane>D <span></span></button><button data-lane>F <span></span></button><button data-lane>J <span></span></button><button data-lane>K <span></span></button></div></section>
 <section class="side">
 <div class="controls"><button id="start">开始接力</button><button id="guide">听节奏</button><button id="pause" disabled>暂停</button><label>练习速度 <select id="speed"><option value="1">原速</option><option value="0.75">四分之三速</option><option value="0.5">半速</option></select></label></div>
-<div id="results"><strong></strong><output></output><small></small></div><details><summary>谱面和回放</summary><label>导入谱面 <input id="chart" type="file" accept=".json"></label><label>载入回放 <input id="replay" type="file" accept=".json"></label><button id="save" disabled>保存本局回放</button></details></section></main>
+<div id="results"><strong></strong><output></output><small></small></div><details><summary>谱面和回放</summary><label>导入谱面 <input id="chart" type="file" accept=".json"></label><label>载入回放 <input id="replay" type="file" accept=".json"></label><button id="save" disabled>保存本局回放</button></details></section>
+<section id="calibration-panel" class="calibration-panel" aria-labelledby="calibration-title">
+  <h2 id="calibration-title">独立校准场</h2>
+  <p>按各谱速档的提示敲击指定键。每档至少七个互不重叠的判定窗口，每档至少五次互相支持的测量；误按和重复按下不会重复采信。</p>
+  <div class="cal-controls">
+    <label>最小修正 <input id="cal-min" type="number" value="-120" step="1" aria-label="最小修正毫秒"> ms</label>
+    <label>最大修正 <input id="cal-max" type="number" value="120" step="1" aria-label="最大修正毫秒"> ms</label>
+    <label>误差上限 <input id="cal-error" type="number" value="20" min="0" step="1" aria-label="单次测量误差上限毫秒"> ms</label>
+    <label>过渡宽度 <input id="cal-width" type="number" value="240" min="1" step="10" aria-label="过渡区宽度毫秒"> ms</label>
+    <button id="cal-generate" type="button">按当前谱生成</button>
+    <button id="cal-start" type="button">开始敲击</button>
+    <button id="cal-stop" type="button" disabled>停止</button>
+    <button id="cal-solve" type="button">求解校准</button>
+    <button id="cal-sample" type="button">短切档样例</button>
+    <button id="cal-dispute-sample" type="button">争议试打样例</button>
+    <button id="cal-apply" type="button" disabled>应用校准</button>
+    <button id="cal-clear" type="button">清除已生效</button>
+  </div>
+  <div id="cal-status" class="cal-status" role="status">尚未生成校准场；可先载入内置样例。</div>
+  <div class="cal-layout">
+    <div id="cal-prompts" class="cal-prompts" aria-label="校准提示窗口"></div>
+    <div id="cal-report" class="cal-report" aria-live="polite"></div>
+  </div>
+</section></main>
 <script type="module" src="web/app.js"></script>
 </body>
 </html>
