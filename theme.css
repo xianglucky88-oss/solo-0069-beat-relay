@@ -78,6 +78,29 @@ button,select {
 button: disabled {
   opacity: .5;
 }
+#device {
+  background: #1b2030;
+  border: 1px solid #343c56;
+  border-radius: 8px;
+  padding: 1.1rem;
+  margin-top: 1rem;
+}
+#device strong {
+  display: block;
+  font-size: .95rem;
+  color: #f8cf72;
+  margin-bottom: .6rem;
+}
+#device .lanes {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: .4rem;
+}
+#device button.active {
+  background: #ff9ba9;
+  border-color: #ff9ba9;
+  color: #2a1116;
+}
 label,small,#results output {
   display: block;
   margin: .55rem 0;

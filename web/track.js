@@ -13,7 +13,7 @@ export function drawTrack(canvas, round, time) {
   for (const n of round.chart.notes) {
     const y=gate-(n.start-time)*0.27;
     const tail=gate-(n.end-time)*0.27;
-    if (y<-20 || tail>height || ['perfect','good','edge','miss'].includes(round.judgments[n.id]?.result)) continue;
+    if (y<-20 || tail>height || ['perfect','good','edge','miss','unverifiable'].includes(round.judgments[n.id]?.result)) continue;
     ctx.fillStyle=colors[n.lane]; ctx.fillRect(n.lane*slot+18,tail-5,slot-36, Math.max(12,y-tail+12));
   }
 }

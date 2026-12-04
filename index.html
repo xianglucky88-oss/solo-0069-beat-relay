@@ -13,7 +13,9 @@
 <canvas id="track" width="520" height="470" aria-label="四轨节奏谱"></canvas>
 <div class="keys"><button data-lane>D <span></span></button><button data-lane>F <span></span></button><button data-lane>J <span></span></button><button data-lane>K <span></span></button></div></section>
 <section class="side">
-<div class="controls"><button id="start">开始接力</button><button id="guide">听节奏</button><button id="pause" disabled>暂停</button><label>练习速度 <select id="speed"><option value="1">原速</option><option value="0.75">四分之三速</option><option value="0.5">半速</option></select></label></div>
+<div class="controls"><button id="start">开始接力</button><button id="guide">听节奏</button><button id="pause" disabled>暂停</button><label>练习速度 <select id="speed"><option value="1">原速</option><option value="0.75">四分之三速</option><option value="0.5">半速</option></select></label><label>模式 <select id="mode"><option value="classic">经典模式</option><option value="rescue">救回练习</option></select></label></div>
+<div id="device" hidden><strong>设备失联模拟（救回练习）</strong>
+<div class="lanes"><button data-device-lane="0">D 轨 失联</button><button data-device-lane="1">F 轨 失联</button><button data-device-lane="2">J 轨 失联</button><button data-device-lane="3">K 轨 失联</button></div></div>
 <div id="results"><strong></strong><output></output><small></small></div><details><summary>谱面和回放</summary><label>导入谱面 <input id="chart" type="file" accept=".json"></label><label>载入回放 <input id="replay" type="file" accept=".json"></label><button id="save" disabled>保存本局回放</button></details></section></main>
 <script type="module" src="web/app.js"></script>
 </body>
