@@ -2,7 +2,8 @@ import {advance} from './advance.js';
 import {press} from './press.js';
 import {release} from './release.js';
 export function newRound(chart) {
-  return {chart, time: -Infinity, judgments: [], active: Array(4).fill(null), held: Array(4).fill(false), combo: 0, best: 0, strays: 0};
+  return {chart, time: -Infinity, judgments: [], active: Array(4).fill(null), held: Array(4).fill(false),
+    combo: 0, best: 0, strays: 0, chordPresses: []};
 }
 export function applyStrike(state, event) {
   if (!Number.isInteger(event.lane) || event.lane < 0 || event.lane > 3 || !['down','up'].includes(event.type))

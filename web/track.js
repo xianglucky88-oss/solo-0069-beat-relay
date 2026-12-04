@@ -15,5 +15,16 @@ export function drawTrack(canvas, round, time) {
     const tail=gate-(n.end-time)*0.27;
     if (y<-20 || tail>height || ['perfect','good','edge','miss'].includes(round.judgments[n.id]?.result)) continue;
     ctx.fillStyle=colors[n.lane]; ctx.fillRect(n.lane*slot+18,tail-5,slot-36, Math.max(12,y-tail+12));
+    // 双键和弦：用白色描边和同组连线明确标注，未标注的同拍单键保持普通样式。
+    if (n.chord !== undefined) {
+      ctx.strokeStyle='rgba(255,255,255,.85)'; ctx.lineWidth=2;
+      ctx.strokeRect(n.lane*slot+18,tail-5,slot-36,Math.max(12,y-tail+12));
+      const partner=round.chart.notes.find(other => other.chord===n.chord && other.id!==n.id);
+      if (partner && partner.id < n.id) {
+        ctx.fillStyle='rgba(255,255,255,.85)';
+        ctx.fillRect(Math.min(n.lane,partner.lane)*slot+slot/2, gate-(n.start-time)*0.27-3,
+          Math.abs(n.lane-partner.lane)*slot, 3);
+      }
+    }
   }
 }

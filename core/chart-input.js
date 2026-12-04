@@ -7,6 +7,7 @@ export function validateChart(chart) {
     throw Error('速度段需从第零拍开始并按时间递增。');
   if (!chart.notes.length || chart.notes.length > 256 || chart.notes.some(n => !n ||
       !Number.isInteger(n.tick) || n.tick < 0 || n.tick > 256 || !Number.isInteger(n.lane) ||
-      n.lane < 0 || n.lane > 3 || !Number.isInteger(n.hold ?? 0) || (n.hold ?? 0) < 0 || (n.hold ?? 0) > 32))
+      n.lane < 0 || n.lane > 3 || !Number.isInteger(n.hold ?? 0) || (n.hold ?? 0) < 0 || (n.hold ?? 0) > 32 ||
+      (n.chord !== undefined && (!Number.isInteger(n.chord) || n.chord < 0 || n.chord > 255))))
     throw Error('音符轨道、起点或长按时值无效。');
 }

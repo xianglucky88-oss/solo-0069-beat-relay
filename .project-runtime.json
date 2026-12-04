@@ -34,6 +34,10 @@
       "command": "node tools/preview-check.js replay"
     },
     {
+      "workflow_id": "chord",
+      "command": "node tools/preview-check.js chord"
+    },
+    {
       "workflow_id": "guide",
       "command": "node tools/preview-check.js guide"
     }

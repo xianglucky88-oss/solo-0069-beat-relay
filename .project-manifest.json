@@ -67,6 +67,14 @@
       ]
     },
     {
+      "id": "core/chord.js",
+      "path": "core/chord.js",
+      "symbols": [
+        "resolveChordComponent",
+        "assignLeftoverPresses"
+      ]
+    },
+    {
       "id": "core/clock.js",
       "path": "core/clock.js",
       "symbols": [
@@ -191,6 +199,26 @@
         "core/replay.js",
         "core/advance.js",
         "core/score.js"
+      ]
+    },
+    {
+      "id": "chord",
+      "name": "结算双键和弦",
+      "entry": "浏览器中的「双键和弦整组结算」流程",
+      "success": "收齐同拍两键候选后按整组分配并统一结算",
+      "failure": "缺键只断一次，余键不扣乱按",
+      "verification": "node tools/preview-check.js chord",
+      "steps": [
+        "core/chart.js (compileChart)",
+        "core/press.js (press)",
+        "core/chord.js (resolveChordComponent)",
+        "core/advance.js (advance)"
+      ],
+      "module_ids": [
+        "core/chart.js",
+        "core/press.js",
+        "core/chord.js",
+        "core/advance.js"
       ]
     },
     {
