@@ -36,6 +36,10 @@
     {
       "workflow_id": "guide",
       "command": "node tools/preview-check.js guide"
+    },
+    {
+      "workflow_id": "relay",
+      "command": "node tools/preview-check.js relay"
     }
   ]
 }

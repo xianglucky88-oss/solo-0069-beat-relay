@@ -32,9 +32,21 @@ canvas {
 }
 .keys {
   display: grid;
-  grid-template-columns: repeat(4,1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: .4rem;
   margin-top: .4rem;
+}
+.keybanks {
+  display: grid;
+  gap: .35rem;
+  margin-top: .4rem;
+}
+.keybanks .keys[data-bank="1"] button {
+  border-color: #ff9ba9;
+}
+.players {
+  font-size: .8rem;
+  color: #9ef7dc;
 }
 .keys button {
   touch-action: none;

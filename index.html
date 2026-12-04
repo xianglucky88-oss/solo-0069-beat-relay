@@ -11,10 +11,13 @@
 <h1>错拍接力</h1><output id="state" role="status">听完分轨节奏后，按 D、F、J、K 复敲。</output></header>
 <section class="deck">
 <canvas id="track" width="520" height="470" aria-label="四轨节奏谱"></canvas>
-<div class="keys"><button data-lane>D <span></span></button><button data-lane>F <span></span></button><button data-lane>J <span></span></button><button data-lane>K <span></span></button></div></section>
+<div class="keybanks">
+<div class="keys" data-bank="0"><button data-lane="0" data-player="0">D <span></span></button><button data-lane="1" data-player="0">F <span></span></button><button data-lane="2" data-player="0">J <span></span></button><button data-lane="3" data-player="0">K <span></span></button></div>
+<div class="keys" data-bank="1"><button data-lane="0" data-player="1">R <span></span></button><button data-lane="1" data-player="1">U <span></span></button><button data-lane="2" data-player="1">I <span></span></button><button data-lane="3" data-player="1">O <span></span></button></div>
+</div></section>
 <section class="side">
 <div class="controls"><button id="start">开始接力</button><button id="guide">听节奏</button><button id="pause" disabled>暂停</button><label>练习速度 <select id="speed"><option value="1">原速</option><option value="0.75">四分之三速</option><option value="0.5">半速</option></select></label></div>
-<div id="results"><strong></strong><output></output><small></small></div><details><summary>谱面和回放</summary><label>导入谱面 <input id="chart" type="file" accept=".json"></label><label>载入回放 <input id="replay" type="file" accept=".json"></label><button id="save" disabled>保存本局回放</button></details></section></main>
+<div id="results"><strong></strong><output></output><p class="players"></p><small></small></div><details><summary>谱面和回放</summary><label>导入谱面 <input id="chart" type="file" accept=".json"></label><label>载入回放 <input id="replay" type="file" accept=".json"></label><button id="save" disabled>保存本局回放</button></details></section></main>
 <script type="module" src="web/app.js"></script>
 </body>
 </html>
