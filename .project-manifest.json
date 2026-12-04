@@ -2,6 +2,48 @@
   "name": "solo-0069-beat-relay",
   "product_title": "错拍接力",
   "project_shape": "frontend",
+  "language": "JavaScript",
+  "runtime": "Node.js >=20 and browser",
+  "platforms": [
+    "linux"
+  ],
+  "source_extensions": [
+    ".js"
+  ],
+  "testing": "deferred",
+  "build_command": "npm run build",
+  "start_command": "npm start",
+  "default_port": 8069,
+  "workflow_checks": [
+    {
+      "workflow_id": "chart",
+      "command": "node tools/preview-check.js chart"
+    },
+    {
+      "workflow_id": "play",
+      "command": "node tools/preview-check.js play"
+    },
+    {
+      "workflow_id": "hold",
+      "command": "node tools/preview-check.js hold"
+    },
+    {
+      "workflow_id": "pause",
+      "command": "node tools/preview-check.js pause"
+    },
+    {
+      "workflow_id": "replay",
+      "command": "node tools/preview-check.js replay"
+    },
+    {
+      "workflow_id": "guide",
+      "command": "node tools/preview-check.js guide"
+    },
+    {
+      "workflow_id": "compare",
+      "command": "node tools/preview-check.js compare"
+    }
+  ],
   "modules": [
     {
       "id": "core/chart-input.js",
@@ -99,6 +141,49 @@
       "path": "web/guide-player.js",
       "symbols": [
         "playGuide"
+      ]
+    },
+    {
+      "id": "core/anchors.js",
+      "path": "core/anchors.js",
+      "symbols": [
+        "normalizeAnchors",
+        "mapTickRational",
+        "suggestAnchors"
+      ]
+    },
+    {
+      "id": "core/alignment.js",
+      "path": "core/alignment.js",
+      "symbols": [
+        "alignGroup",
+        "evaluateCandidate"
+      ]
+    },
+    {
+      "id": "core/migration.js",
+      "path": "core/migration.js",
+      "symbols": [
+        "buildMigration",
+        "traceKeyLifecycles",
+        "runMigratedStream"
+      ]
+    },
+    {
+      "id": "core/compare.js",
+      "path": "core/compare.js",
+      "symbols": [
+        "compareMigration",
+        "openComparisonEvidence",
+        "createComparisonEvidence",
+        "createMigratedReplay"
+      ]
+    },
+    {
+      "id": "web/compare-ui.js",
+      "path": "web/compare-ui.js",
+      "symbols": [
+        "initCompare"
       ]
     }
   ],
@@ -209,6 +294,28 @@
         "core/chart.js",
         "core/guide.js",
         "web/guide-player.js"
+      ]
+    },
+    {
+      "id": "compare",
+      "name": "对照教师修谱影响并迁移可靠实键",
+      "entry": "浏览器中的「教师修谱影响对照」流程",
+      "success": "成对段落拍点内分轨有序最优对应，唯一归属音对迁移保留毫秒差的原始键并导出可重开证据",
+      "failure": "多解归属、跨段尾误差或迁移键序矛盾时标出歧义/待核，且不共享原始键",
+      "verification": "node tools/preview-check.js compare",
+      "steps": [
+        "core/anchors.js (normalizeAnchors, mapTickRational)",
+        "core/alignment.js (alignGroup)",
+        "core/migration.js (buildMigration)",
+        "core/compare.js (compareMigration)",
+        "web/compare-ui.js (initCompare)"
+      ],
+      "module_ids": [
+        "core/anchors.js",
+        "core/alignment.js",
+        "core/migration.js",
+        "core/compare.js",
+        "web/compare-ui.js"
       ]
     }
   ],

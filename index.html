@@ -14,7 +14,34 @@
 <div class="keys"><button data-lane>D <span></span></button><button data-lane>F <span></span></button><button data-lane>J <span></span></button><button data-lane>K <span></span></button></div></section>
 <section class="side">
 <div class="controls"><button id="start">开始接力</button><button id="guide">听节奏</button><button id="pause" disabled>暂停</button><label>练习速度 <select id="speed"><option value="1">原速</option><option value="0.75">四分之三速</option><option value="0.5">半速</option></select></label></div>
-<div id="results"><strong></strong><output></output><small></small></div><details><summary>谱面和回放</summary><label>导入谱面 <input id="chart" type="file" accept=".json"></label><label>载入回放 <input id="replay" type="file" accept=".json"></label><button id="save" disabled>保存本局回放</button></details></section></main>
+<div id="results"><strong></strong><output></output><small></small></div><details><summary>谱面和回放</summary><label>导入谱面 <input id="chart" type="file" accept=".json"></label><label>载入回放 <input id="replay" type="file" accept=".json"></label><button id="save" disabled>保存本局回放</button></details></section>
+<section id="compare" class="compare-panel" aria-labelledby="compare-title">
+  <header class="compare-head">
+    <h2 id="compare-title">教师修谱影响对照</h2>
+    <p>载入旧回放与当前谱，标出成对且从头到尾成序的段落拍点。系统按段、按轨做有序对应；只有所有最优解中归属相同的音符才迁移原始击键与抬键。</p>
+  </header>
+  <div class="compare-file-grid">
+    <label class="file-field">旧回放 JSON<input id="cmp-old" type="file" accept=".json,application/json"><span id="cmp-old-name" class="file-name">未选择</span></label>
+    <label class="file-field">当前谱 JSON<input id="cmp-new" type="file" accept=".json,application/json"><span id="cmp-new-name" class="file-name">未选择</span></label>
+    <label class="file-field">对照证据重开<input id="cmp-evidence" type="file" accept=".json,application/json"><span id="cmp-evidence-name" class="file-name">未选择</span></label>
+    <button id="cmp-demo" type="button">载入示例（含歧义与键序矛盾）</button>
+  </div>
+  <div class="anchor-editor">
+    <div class="anchor-row anchor-head" aria-hidden="true"><span>对</span><span>旧回放拍点</span><span>当前谱拍点</span><span>段落说明</span><span></span></div>
+    <div id="cmp-anchors" class="anchor-rows"></div>
+    <div class="anchor-actions">
+      <button id="cmp-add-anchor" type="button">添加拍点对</button>
+      <button id="cmp-suggest" type="button">按 8 拍段落建议</button>
+      <button id="cmp-run" type="button" disabled>分析并迁移</button>
+      <button id="cmp-export" type="button" disabled>下载对照证据</button>
+      <button id="cmp-export-replay" type="button" disabled>下载迁移回放</button>
+    </div>
+    <p class="hint">拍点单位与谱面一致，为四分之一拍（tick）。两侧序列都必须严格递增；跨段长音尾会按尾所在段的成对比例校验，误差不超过 1 格。</p>
+  </div>
+  <output id="cmp-status" class="compare-status" role="status">请先载入旧回放和当前谱，或直接载入示例对照。</output>
+  <div id="cmp-summary" class="compare-summary" hidden></div>
+  <div id="cmp-output" class="compare-output"></div>
+</section></main>
 <script type="module" src="web/app.js"></script>
 </body>
 </html>

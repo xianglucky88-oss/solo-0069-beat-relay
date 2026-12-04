@@ -9,6 +9,7 @@ import {playGuide,stopGuide} from './guide-player.js';
 import {readHistory,saveHistory} from './history-file.js';
 import {showStatus} from './status.js';
 import {readChart} from './chart-file.js';
+import {initCompare} from './compare-ui.js';
 const $=id=>document.getElementById(id);
 let raw=demo, chart=compileChart(raw), session, history, load=0;
 const rate=()=>Number($('speed').value);
@@ -30,6 +31,7 @@ $('replay').onchange=async e=>{
   catch(error){if(id===load)$('state').textContent=error.message;}
 };
 bindKeys((type,lane)=>session?.add(type,lane));
+initCompare();
 window.addEventListener('blur',()=>{if(session && !session.paused && !session.finished) $('pause').click();});
 idle();
 function frame(){

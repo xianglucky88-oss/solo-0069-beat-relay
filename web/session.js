@@ -19,7 +19,9 @@ export function takeSession(chart, rate) {
     add(type,lane,time=this.time()){
       if (this.finished || this.paused || time < -1000 || time > chart.end+500 || events.length>=4096) return;
       const event={time:Math.max(time,round.time),lane,type};
-      applyStrike(round,event); events.push(event);
+      events.push(event);
+      applyStrike(round,event,events.length-1);
+      return;
     },
     frame(){
       if (this.paused || this.finished) return;

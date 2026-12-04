@@ -14,5 +14,6 @@
 | 冻结练习时钟 | 在暂停时冻结局内时钟并续用所选速度 | 暂停时墙钟流逝不可推进音符 | `node tools/preview-check.js pause` |
 | 复算回放 | 存储输入时线后重新通过同一判定并汇总 | 时间倒序拒绝，漏打全部结算 | `node tools/preview-check.js replay` |
 | 听取整段谱 | 用编译的谱面调度四种音高并保留长按时值 | 丢掉长音时值会改变试听节奏 | `node tools/preview-check.js guide` |
+| 对照修谱影响 | 用成对段落拍点分段分轨做最优有序对应，仅迁移唯一归属的原始键并导出可重开证据 | 多解归属、跨段尾误差或迁移键序矛盾必须标出 | `node tools/preview-check.js compare` |
 
-可运行 `node tools/preview-check.js` 一次检查上表全部操作。数据合同和显示限制见 `README.md`。
+可运行 `node tools/preview-check.js` 一次检查上表全部操作；`npm test` 会额外运行 `tools/compare-check.js` 的对照迁移场景。数据合同和显示限制见 `README.md`。

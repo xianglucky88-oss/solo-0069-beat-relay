@@ -6,6 +6,7 @@ import {idealEvents} from '../core/ghost.js';
 import {score} from '../core/score.js';
 import {beginClock,chartTime,pauseClock,resumeClock} from '../core/clock.js';
 import {guideNotes} from '../core/guide.js';
+import {checkCompare} from './compare-check.js';
 const chart=compileChart(demo);
 const all=idealEvents(chart), duration=chart.end;
 const run=events=>score(replay({version:1,chart:demo,events}));
@@ -16,6 +17,7 @@ const scenarios={
   guide(){assert.equal(guideNotes(chart).length,chart.notes.length);assert(guideNotes(chart).some(n=>n.duration>200));},
   pause(){const clock=beginClock(100,1300,.5);pauseClock(clock,2700);assert.equal(chartTime(clock,3000),0);resumeClock(clock,3500);assert.equal(chartTime(clock,3700),100);},
   replay(){assert.deepEqual(run(all),run(JSON.parse(JSON.stringify(all))));assert.throws(()=>run([all[3],all[0]]));assert.equal(run([]).miss,chart.notes.length);},
+  compare(){checkCompare();},
 };
 const keys=process.argv[2]?[process.argv[2]]:Object.keys(scenarios);
 for(const key of keys){
